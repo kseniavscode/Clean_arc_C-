@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Yaroshevich_453504.UI.ViewModels"
+             x:Class="Yaroshevich_453504.UI.Pages.ChangeBookPage"
+             x:DataType="models:ChangeBookViewModel"
+             Title="ChangeBookPage"
+             >
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+            <Border HeightRequest="150" 
+                        WidthRequest="150" 
+                        StrokeShape="RoundRectangle 75"
+                        StrokeThickness="2"
+                        Stroke="#C8C8C8"
+                        Padding="0">
+                <Image Source="{Binding BookImage}" 
+                           Aspect="AspectFill"
+                           HeightRequest="150"
+                           WidthRequest="150"/>
+            </Border>
+
+            <Button Text="Change Photo" 
+                        Command="{Binding ChangeImageCommand}"
+                        StyleClass="Secondary"
+                        FontSize="12"
+                        HeightRequest="40"/>
+        </VerticalStackLayout>
+        
+        <Entry Placeholder="{Binding Name}" Text="{Binding Name, Mode=TwoWay}"/>
+        <Entry Placeholder="{Binding CountPages}" Text="{Binding CountPages, Mode=TwoWay}"/>
+        <Entry Placeholder="{Binding Rating}" Text="{Binding Rating, Mode=TwoWay}" />
+        <Picker ItemsSource="{Binding Genres}"
+                SelectedItem="{Binding GenreOfBook, Mode=TwoWay}"
+                Title="Choose a genre"/> 
+        <Picker ItemsSource="{Binding Authors}"
+                SelectedItem="{Binding SelectedAuthor, Mode=TwoWay}"
+                ItemDisplayBinding="{Binding Name}"                    
+                Title="Choose an author "/>
+        <Button Text="Save changes" Command="{Binding SaveChangesBookCommand}"/>
+    </VerticalStackLayout>
+</ContentPage>

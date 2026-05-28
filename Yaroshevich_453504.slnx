@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Infrastucture/">
+    <Project Path="Yaroshevich.FileAccess/Yaroshevich.FileAccess.csproj" />
+    <Project Path="Yaroshevich.Persistence/Yaroshevich.Persistence.csproj" />
+  </Folder>
+  <Project Path="Yaroshevich.Application/Yaroshevich.Application.csproj" />
+  <Project Path="Yaroshevich.Domain/Yaroshevich.Domain.csproj" />
+  <Project Path="Yaroshevich_453504.UI/Yaroshevich_453504.UI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

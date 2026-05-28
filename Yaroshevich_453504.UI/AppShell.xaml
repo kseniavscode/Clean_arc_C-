@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Yaroshevich_453504.UI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Yaroshevich_453504.UI"
+    
+    xmlns:pages="clr-namespace:Yaroshevich_453504.UI.Pages"
+    
+    Title="Yaroshevich_453504.UI">
+
+    <FlyoutItem Title="Home">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="FontAwesomeRegular"
+                             Glyph="{x:Static local:FontAwesomeIcons.Home}"
+                             Size="22"
+                             Color="{StaticResource Tertiary}"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}"
+                      Route="MainPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Authors">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="FontAwesomeSolid"
+                             Glyph="{x:Static local:FontAwesomeIcons.Book}"
+                             Size="22"
+                             Color="{StaticResource Tertiary}"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate pages:Authors}"
+                      Route="Authors"/>
+
+    </FlyoutItem>
+</Shell>

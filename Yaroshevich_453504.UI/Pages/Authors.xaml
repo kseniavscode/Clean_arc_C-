@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:models="clr-namespace:Yaroshevich_453504.UI.ViewModels"
+             xmlns:entities="clr-namespace:Yaroshevich.Domain.Entities;assembly=Yaroshevich.Domain"
+             xmlns:converters="clr-namespace:Yaroshevich_453504.UI.ValueConverters"
+             
+             x:Class="Yaroshevich_453504.UI.Pages.Authors"
+             x:Name="Page"
+             Title="Authors"
+             x:DataType="models:AuthorsViewModel">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <converters:RateToColorValueConverter x:Key="ColorConverter"/>
+            <converters:IdToImageConverter x:Key="IdToImageConverter" />
+            
+
+            <Style x:Key="StyleBorder" TargetType="Border">
+                <Setter Property="Padding" Value="15"/>
+                <Setter Property="Margin" Value="5, 2"/>
+                <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
+                <Setter Property="Stroke" Value="#C8C8C8"/>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing"
+                                        BindingContext="{Binding BindingContext, Source={x:Reference Page}}"
+                                        Command="{Binding UpdateAuthorsListCommand, x:DataType=models:AuthorsViewModel}"/>
+    </ContentPage.Behaviors>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Author"
+                     BindingContext="{Binding BindingContext, Source={x:Reference Page}}"
+                     Command="{Binding GoToPageAddAuthorCommand}">
+            
+        </ToolbarItem>
+        <ToolbarItem Text="+"
+                     BindingContext="{Binding BindingContext, Source={x:Reference Page}}"
+                     Command="{Binding GoToPageAddBookCommand}">
+
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
+    <VerticalStackLayout>
+
+        <Border Style="{StaticResource StyleBorder}">
+            <Picker x:Name="MyPicker"
+                    Title="Select an author"
+                    ItemsSource="{Binding Authors}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedAuthor}">
+                <Picker.Behaviors>
+                    <toolkit:EventToCommandBehavior EventName="SelectedIndexChanged"
+                                                    BindingContext="{Binding Path=BindingContext, Source={x:Reference MyPicker}, x:DataType=Picker}"
+                                                    Command="{Binding UpdateBooksListCommand, x:DataType=models:AuthorsViewModel}"/>
+                </Picker.Behaviors>
+            </Picker>
+        </Border>
+        <Border Style="{StaticResource StyleBorder}">
+            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="0.4*, 0.6*">
+                <Label Grid.Row="0" Grid.Column="0" Text="Publishing House of books:" TextColor="Gray" />
+                <Label Grid.Row="0" Grid.Column="1" Text="{Binding SelectedAuthor.PublishingHouse}" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Country:" TextColor="Gray" Margin="0,5,0,0"/>
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding SelectedAuthor.Country}" Margin="0,5,0,0"/>
+            </Grid>
+        </Border>
+        
+        <CollectionView ItemsSource="{Binding Books}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BookItemViewModel">
+                    <VerticalStackLayout>
+                        <Border Style="{StaticResource StyleBorder}" Stroke="{Binding Book.Rating, Converter={StaticResource ColorConverter}}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type models:AuthorsViewModel}}, Path=ShowDetailsCommand}"
+                                                      CommandParameter="{Binding}"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="60, *" VerticalOptions="Center">
+                                <Border Grid.Column="0"
+                                        HeightRequest="50"
+                                        WidthRequest="50"
+                                        HorizontalOptions="Start"
+                                        StrokeThickness="0">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="25"/>
+                                    </Border.StrokeShape>
+
+                                    <Image Aspect="AspectFit"
+                                           HeightRequest="50"
+                                           WidthRequest="50">
+                                        <Image.Source>
+                                            <MultiBinding Converter="{StaticResource IdToImageConverter}">
+                                                <Binding Path="Book" />
+                                                <Binding Path="BindingContext.Changes" Source="{x:Reference Page}" />
+                                            </MultiBinding>
+                                        </Image.Source>
+                                    </Image>
+                                </Border>
+                                <Label Text="{Binding Book.BookInfo.BookName}" FontSize="16" Grid.Column="1"/>
+                            </Grid>
+                            
+                        </Border>
+                       
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
